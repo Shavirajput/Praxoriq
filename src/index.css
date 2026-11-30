@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0B0F1A;
+  --color-midnight-elevated: #121827;
+  --color-midnight-surface: #182034;
+  --color-electric: #00A9FF;
+  --color-violet: #6B5BFF;
+  --color-titanium: #B3BAC6;
+  --color-cloud: #F5F7FA;
+  --color-ink: #0F172A;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #0B0F1A;
+    color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.praxoriq-gradient {
+  background-image: linear-gradient(135deg, #00A9FF 0%, #6B5BFF 100%);
+}
+
+.praxoriq-text-gradient {
+  background-image: linear-gradient(135deg, #00A9FF 0%, #6B5BFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.praxoriq-hero-glow {
+  background: radial-gradient(60% 60% at 70% 42%, rgba(0, 169, 255, 0.18) 0%, rgba(107, 91, 255, 0.11) 45%, rgba(11, 15, 26, 0) 78%);
+}
+
+.praxoriq-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(179, 186, 198, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(179, 186, 198, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.card-3d-stage {
+  perspective: 1100px;
+}
+
+.card-3d-surface {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-3d-surface {
+    transform: none !important;
+    transition: none !important;
+  }
+}

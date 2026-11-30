@@ -1,0 +1,8 @@
+{
+  "name": "PRAXORIQ — Productivity Technology",
+  "description": "Accessible-premium productivity technology and consumer electronics designed in Berlin. Explore wireless audio, smart desk systems, GaN power, and portable hardware.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
