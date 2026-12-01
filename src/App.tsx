@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import {
   Product,
   ProductCategory,
@@ -97,8 +98,21 @@ function loadStoredOrder(): CompletedOrder | null {
   try {
     const raw = window.localStorage.getItem(ORDER_STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as CompletedOrder;
-    return parsed && typeof parsed.orderCode === 'string' ? parsed : null;
+    const parsed = JSON.parse(raw) as Partial<CompletedOrder>;
+    if (
+      parsed &&
+      typeof parsed.orderCode === 'string' &&
+      typeof parsed.createdAt === 'string' &&
+      parsed.customer &&
+      typeof parsed.customer.firstName === 'string' &&
+      typeof parsed.customer.email === 'string' &&
+      Array.isArray(parsed.items) &&
+      parsed.totals &&
+      typeof parsed.totals.total === 'number'
+    ) {
+      return parsed as CompletedOrder;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -146,6 +160,100 @@ export default function App() {
     const timer = window.setTimeout(() => setToastMessage(null), 2800);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
+
+  useEffect(() => {
+    const activeProduct = activeRoute === 'product' ? getProductById(activeProductId) : undefined;
+    const routeMeta: Record<AppRoute, { title: string; description: string }> = {
+      home: {
+        title: 'PRAXORIQ — Productivity Technology',
+        description:
+          'Accessible-premium productivity technology and consumer electronics designed in Berlin. Work better. Stay connected. Move freely.',
+      },
+      shop: {
+        title:
+          shopCategory === 'All'
+            ? 'Shop Hardware Ecosystem — PRAXORIQ'
+            : `${shopCategory} — PRAXORIQ Shop`,
+        description:
+          'Explore 18 precision wireless audio, smart desk, GaN charging, and portable productivity devices.',
+      },
+      product: {
+        title: activeProduct
+          ? `${activeProduct.name} — PRAXORIQ`
+          : 'Product Details — PRAXORIQ',
+        description: activeProduct
+          ? `${activeProduct.tagline} ${activeProduct.description}`
+          : 'Detailed hardware specifications, interactive 3D inspection, and studio gallery.',
+      },
+      compare: {
+        title:
+          compareMode === 'finder'
+            ? 'Interactive Product Finder — PRAXORIQ'
+            : 'Compare Hardware Specs — PRAXORIQ',
+        description:
+          'Compare Praxoriq audio, desk, charging, and portable devices side by side or build a tailored kit.',
+      },
+      technology: {
+        title: 'Hardware Architecture & Innovation — PRAXORIQ',
+        description:
+          'Discover Praxoriq GaN power architecture, graphene acoustic drivers, and anodized aluminium craftsmanship.',
+      },
+      compatibility: {
+        title: 'Compatibility & Power Matrix — PRAXORIQ',
+        description:
+          'Verify USB-C PD 3.1, Thunderbolt 4, macOS, Windows, iOS, and Android compatibility across Praxoriq hardware.',
+      },
+      about: {
+        title: 'About PRAXORIQ — Berlin Industrial Design',
+        description:
+          'Learn about Praxoriq design philosophy, sustainable aluminium engineering, and our Berlin concept studio.',
+      },
+      journal: {
+        title: 'Engineering Journal — PRAXORIQ',
+        description:
+          'Essays and technical notes on quiet focus, GaN thermal efficiency, and ergonomic mobile workspaces.',
+      },
+      corporate: {
+        title: 'Corporate & Team Hardware — PRAXORIQ',
+        description:
+          'Equip distributed teams across Europe and the United States with unified desk, audio, and charging kits.',
+      },
+      support: {
+        title: 'Support Centre & Manuals — PRAXORIQ',
+        description:
+          'Download hardware quick-start guides, check warranty coverage, or open a support ticket with Praxoriq.',
+      },
+      contact: {
+        title: 'Contact PRAXORIQ — Berlin & US Support',
+        description:
+          'Reach the Praxoriq product specialists, press desk, or enterprise team for orders and enquiries.',
+      },
+      checkout: {
+        title: 'Secure Checkout — PRAXORIQ',
+        description:
+          'Review your Praxoriq hardware selection, shipping method, and order summary in this simulated checkout.',
+      },
+      confirmation: {
+        title: 'Order Confirmation — PRAXORIQ',
+        description:
+          'View your simulated Praxoriq order receipt, dispatch timeline, and hardware registration details.',
+      },
+      legal: {
+        title: 'Legal, Shipping & Brand Notice — PRAXORIQ',
+        description:
+          'Read Praxoriq privacy, terms, shipping policies, and independent fictional brand disclosure.',
+      },
+    };
+
+    const meta = routeMeta[activeRoute];
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    if (ogTitleEl) ogTitleEl.setAttribute('content', meta.title);
+    const ogDescEl = document.querySelector('meta[property="og:description"]');
+    if (ogDescEl) ogDescEl.setAttribute('content', meta.description);
+  }, [activeRoute, activeProductId, shopCategory, compareMode]);
 
   const applyRouteState = useCallback((route: AppRoute, param?: string) => {
     setActiveRoute(route);
@@ -335,19 +443,26 @@ export default function App() {
   const cartTotals = useMemo(() => calculateCartTotals(cartItems, PRODUCTS), [cartItems]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0B0F1A] text-white selection:bg-[#00A9FF] selection:text-[#0B0F1A]">
-      <Navbar
-        activeRoute={activeRoute}
-        cartCount={cartTotals.itemCount}
-        onNavigate={navigate}
-        onOpenCart={() => {
-          setToastMessage(null);
-          setCartOpen(true);
-        }}
-        onQuickSearch={handleQuickSearch}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="flex min-h-screen flex-col bg-[#0B0F1A] text-white selection:bg-[#00A9FF] selection:text-[#0B0F1A]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-[#00A9FF] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0B0F1A] focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+        <Navbar
+          activeRoute={activeRoute}
+          cartCount={cartTotals.itemCount}
+          onNavigate={navigate}
+          onOpenCart={() => {
+            setToastMessage(null);
+            setCartOpen(true);
+          }}
+          onQuickSearch={handleQuickSearch}
+        />
 
-      <main className="flex-1" data-route={activeRoute}>
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none" data-route={activeRoute}>
         {activeRoute === 'home' && (
           <HomePage
             onNavigate={navigate}
@@ -461,6 +576,7 @@ export default function App() {
           </button>
         </div>
       )}
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

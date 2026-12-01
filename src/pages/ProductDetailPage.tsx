@@ -81,6 +81,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     setZoomOpen(false);
   }, [product.id, product.threeModel, product.finishes]);
 
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomOpen]);
+
   const galleryImages = product.gallery && product.gallery.length > 0 ? product.gallery : [];
   const activeFinishObj =
     product.finishes.find((f) => f.id === selectedFinish) ?? product.finishes[0];
@@ -198,6 +207,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     <button
                       key={imgUrl}
                       type="button"
+                      aria-label={`View ${product.shortName} studio photo ${idx + 1}`}
+                      aria-pressed={viewMode === 'gallery' && activePhotoIndex === idx}
                       onClick={() => {
                         setViewMode('gallery');
                         setActivePhotoIndex(idx);

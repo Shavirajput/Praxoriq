@@ -556,7 +556,7 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
             </div>
             <p className="mt-4 text-sm leading-relaxed text-[#B3BAC6]">{openPaper.summary}</p>
             <h4 className="mt-5 font-display text-xs font-semibold tracking-wider text-white uppercase">
-              Key Conceptual Findings (TSM Nexus Simulation)
+              Key Conceptual Findings (Praxoriq Engineering Brief)
             </h4>
             <ul className="mt-3 space-y-2 text-sm text-[#D8DEE9]">
               {openPaper.keyTakeaways.map((point) => (

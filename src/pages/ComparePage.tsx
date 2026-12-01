@@ -192,6 +192,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({
 
                   <button
                     type="button"
+                    aria-label={`Inspect ${product.name}`}
                     onClick={() => onOpenProduct(product.id)}
                     className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-100"
                   >

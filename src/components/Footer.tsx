@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h2>
           </div>
 
-          <form onSubmit={handleSubscribe} className="flex w-full max-w-md items-center gap-2.5">
+          <form onSubmit={handleSubscribe} className="flex w-full max-w-md items-center gap-2 sm:gap-2.5">
             <label htmlFor="footer-newsletter-email" className="sr-only">
               Email address
             </label>
@@ -45,11 +45,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 if (subscribed) setSubscribed(false);
               }}
               placeholder="name@studio.com"
-              className="h-11 flex-1 rounded-lg border border-white/15 bg-[#121827] px-4 text-sm text-white placeholder-[#B3BAC6]/50 focus:border-[#00A9FF] focus:outline-none"
+              className="h-11 min-w-0 flex-1 rounded-lg border border-white/15 bg-[#121827] px-3.5 text-sm text-white placeholder-[#B3BAC6]/50 focus:border-[#00A9FF] focus:outline-none sm:px-4"
             />
             <button
               type="submit"
-              className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#00A9FF] px-5 text-sm font-semibold text-[#0B0F1A] transition-colors hover:bg-[#33BCFF]"
+              className="inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#00A9FF] px-4 text-sm font-semibold text-[#0B0F1A] transition-colors hover:bg-[#33BCFF] sm:px-5"
             >
               {subscribed ? (
                 <>
@@ -220,7 +220,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </a>
           </div>
           <p className="max-w-xl lg:text-right">
-            Simulation Notice: Praxoriq is a fictional TSM Nexus business simulation. Products, prices, specs, reviews, and company history are illustrative concepts and not verified real-world claims.
+            Concept Notice: Praxoriq is an independent fictional productivity technology brand. Products, prices, specs, reviews, and company history are illustrative concepts and not verified real-world claims.
           </p>
         </div>
       </div>

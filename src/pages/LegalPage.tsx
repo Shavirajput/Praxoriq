@@ -25,7 +25,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab = 'simulation' 
           <div className="mt-8 flex flex-wrap gap-2">
             {(
               [
-                { id: 'simulation', label: 'TSM Nexus Disclosure' },
+                { id: 'simulation', label: 'Brand Disclosure' },
                 { id: 'privacy', label: 'Privacy Policy' },
                 { id: 'terms', label: 'Terms of Service' },
                 { id: 'shipping', label: 'Shipping & 30-Day Returns' },
@@ -54,10 +54,10 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab = 'simulation' 
           {tab === 'simulation' && (
             <div className="space-y-4 text-sm leading-relaxed text-slate-600">
               <h2 className="font-display text-2xl font-bold text-[#0B0F1A]">
-                TSM Nexus Business Simulation Disclosure
+                Praxoriq Independent Concept Brand Disclosure
               </h2>
               <p>
-                PRAXORIQ is a fictional consumer electronics and productivity technology brand developed for the TSM Nexus business simulation. This web storefront demonstrates brand identity, product catalog design, interactive 3D hardware visualization, and simulated e-commerce workflows.
+                PRAXORIQ is an independent fictional consumer electronics and productivity technology brand guided by the philosophy: Work better. Stay connected. Move freely. This web storefront demonstrates brand identity, product catalog design, interactive 3D hardware visualization, and simulated e-commerce workflows.
               </p>
               <p>
                 No real payments are processed, no physical hardware is shipped, and all technical specifications, laboratory charts, warranty policies, customer quotes, and regional Berlin/Austin studio references are illustrative conceptual portfolio materials.

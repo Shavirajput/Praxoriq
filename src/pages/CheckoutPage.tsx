@@ -271,7 +271,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             <section className="rounded-2xl border border-white/10 bg-[#111829] p-6 sm:p-7">
               <div className="flex items-center justify-between gap-4">
                 <h1 className="font-display text-xl font-bold text-white">Contact Dispatch</h1>
-                <span className="text-xs text-[#B3BAC6]">TSM Nexus Demo Checkout</span>
+                <span className="text-xs text-[#B3BAC6]">Praxoriq Demo Checkout</span>
               </div>
 
               <div className="mt-5 space-y-4">
@@ -818,7 +818,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               </button>
 
               <p className="mt-3 text-center text-[11px] text-[#B3BAC6]/80">
-                Simulated TSM Nexus checkout: no real payment is processed and no card details leave your browser.
+                Simulated Praxoriq checkout: no real payment is processed and no card details leave your browser.
               </p>
             </section>
           </form>

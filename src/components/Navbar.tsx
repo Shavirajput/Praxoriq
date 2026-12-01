@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ShoppingBag, Search, Menu, X } from 'lucide-react';
 
 export type AppRoute =
@@ -57,6 +57,18 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [searchValue, setSearchValue] = useState('');
   const [showAnnouncement, setShowAnnouncement] = useState(true);
 
+  useEffect(() => {
+    if (!searchOpen && !mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSearchOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [searchOpen, mobileMenuOpen]);
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onQuickSearch(searchValue);
@@ -67,9 +79,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     <div className="sticky top-0 z-40">
       {/* Slim dismissible announcement bar (<= 36px, hidden on mobile if dismissed) */}
       {showAnnouncement && (
-        <div className="border-b border-white/10 bg-[#101728] text-[#B3BAC6]">
-          <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-4 px-4 text-xs sm:px-6 lg:px-8">
-            <p className="truncate">
+        <div className="overflow-hidden border-b border-white/10 bg-[#101728] text-[#B3BAC6]">
+          <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-3 px-4 text-xs sm:gap-4 sm:px-6 lg:px-8">
+            <p className="min-w-0 flex-1 truncate">
               Complimentary express shipping across Europe &amp; the US on orders over $250
               <span className="mx-2 text-white/30">·</span>
               <button
@@ -250,6 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onNavigate(link.id);
                     setMobileMenuOpen(false);
                   }}
+                  aria-current={activeRoute === link.id ? 'page' : undefined}
                   className={`rounded-lg px-3 py-3 text-base font-medium transition-colors ${
                     activeRoute === link.id
                       ? 'bg-white/10 text-[#00A9FF]'

@@ -765,7 +765,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h2>
             </div>
             <p className="text-xs text-[#B3BAC6]">
-              Illustrative TSM Nexus portfolio quotes (fictional simulation)
+              Illustrative customer perspectives (fictional concept brand)
             </p>
           </div>
 

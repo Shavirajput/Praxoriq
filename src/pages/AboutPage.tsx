@@ -52,7 +52,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </blockquote>
             <div className="mt-8 border-t border-white/10 pt-5 text-xs text-[#B3BAC6]">
               <div className="font-semibold text-white">Praxoriq Industrial Design Council</div>
-              <div className="mt-0.5">Berlin Concept Studio · Illustrative TSM Nexus Simulation</div>
+              <div className="mt-0.5">Berlin Concept Studio · Independent Industrial Design</div>
             </div>
           </div>
 
@@ -237,8 +237,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
 
           <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-600">
-            <strong className="font-display text-[#0B0F1A]">TSM Nexus Business Simulation Disclosure:</strong>{' '}
-            Praxoriq is a fictional consumer-electronics brand created as part of a TSM Nexus business simulation. All brand history, conceptual studios, product specifications, pricing, reviews, and sustainability targets presented across this website are illustrative simulation materials rather than verified real-world commercial claims.
+            <strong className="font-display text-[#0B0F1A]">Brand Concept Notice:</strong>{' '}
+            Praxoriq is an independent fictional consumer-electronics and productivity technology brand. All brand history, conceptual studios, product specifications, pricing, reviews, and sustainability targets presented across this website are illustrative concept materials rather than verified real-world commercial claims.
           </div>
         </div>
       </section>
